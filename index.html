@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121411"><meta name="description" content="Тату начинается с идеи. Выберите эскиз и примерьте его на 3D-модели. Концепция тату-студии в Санкт-Петербурге.">
+  <title>Тату-студия — искусство ближе к тебе</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#try-on">Перейти к примерке</a>
+  <header class="header"><a href="#" class="brand" aria-label="На главную"><span class="brand-mark">✳</span><span>ТАТУ–СТУДИЯ<small>САНКТ-ПЕТЕРБУРГ</small></span></a><nav aria-label="Основная навигация"><a href="#collection">Эскизы</a><a href="#try-on">3D-примерка</a><a href="#approach">Подход</a></nav><a class="header-cta" href="#try-on">Примерить тату</a></header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="./hero.jpg" alt="Мастер в чёрных перчатках переносит эскиз татуировки на руку" fetchpriority="high">
+      <div class="hero-shade"></div><div class="hero-content"><p class="eyebrow">ТВОЯ ИСТОРИЯ. ТВОЯ КОЖА.</p><h1 id="hero-title">Искусство.<br><em>Ближе к тебе.</em></h1><p class="hero-text">Есть идеи, которые хочется<br>оставить с собой навсегда.</p><a class="button primary" href="#try-on">Примерить свою идею <span class="button-star" aria-hidden="true">✳</span></a></div>
+      <div class="hero-bottom"><span>ОТ ПЕРВОЙ ЛИНИИ — ДО ТВОЕЙ ИСТОРИИ</span><a href="#try-on">Листай, чтобы почувствовать <span aria-hidden="true">↓</span></a></div>
+      <span class="hero-side">SAINT PETERSBURG / TATTOO ART</span>
+    </section>
+    <section class="fitting section" id="try-on" aria-labelledby="fitting-title">
+      <div class="section-heading"><div><p class="eyebrow accent">ПРИМЕРЬ. ПРИСМОТРИСЬ. ПОЧУВСТВУЙ.</p><h2 id="fitting-title">Твоя идея.<br><em>На твоём месте.</em></h2></div><p class="section-intro">Посмотри, как рисунок живёт на теле. <br>Выбери эскиз или загрузи свой — <br>и найди то самое сочетание.</p></div>
+      <div class="fitting-grid">
+        <div class="model-column">
+          <div class="stage" id="stage">
+            <div class="stage-top"><div class="segmented" id="gender" aria-label="Модель"><button type="button" data-gender="female" aria-pressed="false">Женская</button><button type="button" data-gender="male" class="active" aria-pressed="true">Мужская</button></div><span class="stage-badge">3D ПРИМЕРКА</span></div>
+            <div id="viewport" role="img" aria-label="Интерактивная 3D-модель для примерки татуировки"></div>
+            <div class="loading" id="model-loading"><span class="loader"></span><span>Готовим пространство для идеи</span></div>
+            <div class="stage-tools"><button type="button" id="zoom-in" aria-label="Приблизить модель" title="Приблизить">+</button><button type="button" id="zoom-out" aria-label="Отдалить модель" title="Отдалить">−</button><button type="button" id="reset-view" aria-label="Показать модель целиком" title="Модель целиком">⤢</button></div>
+            <div class="stage-bottom"><div class="segmented camera-modes" id="camera-modes" aria-label="Управление камерой"><button type="button" data-pan="false" class="active" aria-pressed="true">Вращать</button><button type="button" data-pan="true" aria-pressed="false">Двигать камеру</button></div><button type="button" id="place-mode" class="place-button" aria-pressed="false"><span aria-hidden="true">⌖</span> Перенести в другое место</button><p id="stage-hint">Тяните за тату, чтобы двигать её · За кожу — чтобы вращать тело</p><div class="view-buttons" id="views"><button type="button" class="active" data-view="front" aria-pressed="true">Спереди</button><button type="button" data-view="back" aria-pressed="false">Сзади</button><button type="button" data-view="left" aria-pressed="false">Слева</button><button type="button" data-view="right" aria-pressed="false">Справа</button></div></div>
+          </div>
+          <div class="zones"><span class="control-label">ГДЕ БУДЕТ ТАТУ?</span><div id="zones"><button type="button" data-zone="forearm" class="active" aria-pressed="true">Предплечье</button><button type="button" data-zone="upperarm" aria-pressed="false">Плечо</button><button type="button" data-zone="chest" aria-pressed="false">Грудь</button><button type="button" data-zone="back" aria-pressed="false">Спина</button><button type="button" data-zone="thigh" aria-pressed="false">Бедро</button><button type="button" data-zone="calf" aria-pressed="false">Голень</button></div></div>
+          <a class="mobile-settings" href="#settings">Выбрать эскиз и настроить</a>
+        </div>
+        <div class="settings" id="settings">
+          <div class="panel-title"><h3>С чего начнём?</h3><span id="design-count">30 ЭСКИЗОВ</span></div>
+          <div class="source-tabs" role="tablist" aria-label="Источник эскиза"><button type="button" id="catalog-tab" role="tab" aria-selected="true" aria-controls="catalog-panel" class="active">Коллекция</button><button type="button" id="upload-tab" role="tab" aria-selected="false" aria-controls="upload-panel" tabindex="-1">Свой эскиз <span aria-hidden="true">+</span></button></div>
+          <div id="catalog-panel" role="tabpanel" aria-labelledby="catalog-tab"><div class="categories" id="categories" aria-label="Категории эскизов"></div><div class="design-grid" id="design-grid" aria-label="Каталог эскизов"></div></div>
+          <div id="upload-panel" role="tabpanel" aria-labelledby="upload-tab" hidden><button type="button" class="upload-area" id="upload-button"><span class="upload-icon" aria-hidden="true">＋</span><strong>Твоя идея — сюда</strong><span>Выбери файл или перетащи его в это окно</span><small>PNG, JPG, WebP · до 12 МБ</small></button><p class="upload-note">Лучше всего — чёрный рисунок на белом или прозрачном фоне. Картинка остаётся на твоём устройстве.</p><button type="button" class="text-button" id="reprocess" hidden>Настроить очистку фона</button></div>
+          <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" hidden>
+          <div class="selected-design"><span class="selected-preview" id="selected-preview"></span><div><span class="control-label">ТВОЙ ЭСКИЗ</span><strong id="design-name">Дикая ветвь</strong></div><span class="selected-check" aria-label="Выбран">✓</span></div>
+          <p class="drag-tip">Перетаскивай эскиз прямо по коже. Размер и поворот — ниже.</p><div class="range-row"><div><label for="size">Размер</label><output id="size-value" for="size">100%</output></div><input id="size" type="range" min="40" max="180" value="100" step="1"></div>
+          <div class="range-row"><div><label for="rotation">Поворот</label><output id="rotation-value" for="rotation">0°</output></div><input id="rotation" type="range" min="-180" max="180" value="0" step="1"></div>
+          <div class="skin-row"><span class="control-label">ОТТЕНОК КОЖИ</span><div id="skin-tones" aria-label="Оттенок кожи"><button type="button" data-color="#edcbb0" style="--skin:#edcbb0" aria-label="Светлый" aria-pressed="false"></button><button type="button" data-color="#d4a47b" style="--skin:#d4a47b" class="active" aria-label="Светло-бежевый" aria-pressed="true"></button><button type="button" data-color="#b78259" style="--skin:#b78259" aria-label="Золотистый" aria-pressed="false"></button><button type="button" data-color="#87583e" style="--skin:#87583e" aria-label="Смуглый" aria-pressed="false"></button><button type="button" data-color="#50352b" style="--skin:#50352b" aria-label="Тёмный" aria-pressed="false"></button></div></div>
+          <button type="button" class="button primary save-button" id="save-look" disabled>Сохранить примерку <span aria-hidden="true">＋</span></button><button type="button" class="text-button reset-design" id="reset-design">Сбросить настройки</button>
+          <p class="fitting-note">Примерка помогает представить идею. Точный размер и посадку на твоём теле подберёт мастер.</p>
+        </div>
+      </div>
+    </section>
+    <section class="collection section" id="collection"><div class="collection-heading"><div><p class="eyebrow accent">В ПОИСКАХ СВОЕГО</p><h2>Начни <em>с вдохновения.</em></h2></div><p>Маленький символ или целая история.<br>Выбирай то, что откликается тебе.</p></div><div class="feature-designs" id="feature-designs"></div><a href="#try-on" class="text-link">Смотреть все 30 эскизов</a></section>
+    <section class="approach section" id="approach"><div class="approach-heading"><span class="large-star" aria-hidden="true">✳</span><p class="eyebrow">БОЛЬШЕ, ЧЕМ РИСУНОК</p><h2>Татуировка остаётся.<br><em>Пусть она будет твоей.</em></h2></div><div class="approach-steps"><article><span class="step-symbol" aria-hidden="true">✧</span><h3>Найди свою идею</h3><p>Выбери рисунок из коллекции или загрузи эскиз, который давно сохраняешь.</p></article><article><span class="step-symbol" aria-hidden="true">◎</span><h3>Почувствуй на себе</h3><p>Попробуй разные места и размеры. Посмотри с каждого ракурса. Не спеши.</p></article><article><span class="step-symbol" aria-hidden="true">✳</span><h3>Сохрани свой вариант</h3><p>Скачай примерку, чтобы вернуться к идее или обсудить её с мастером.</p></article></div></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">✳</span><span>ТАТУ–СТУДИЯ<small>САНКТ-ПЕТЕРБУРГ</small></span></a><p>У каждой линии — своя история.</p><span class="demo-label">ДЕМО-КОНЦЕПЦИЯ · 2026</span></footer>
+  <dialog id="upload-dialog" aria-labelledby="upload-title"><div class="dialog-header"><div><p class="eyebrow accent">СВОЙ ЭСКИЗ</p><h3 id="upload-title">Оставим только рисунок.</h3></div><button type="button" class="icon-button" id="close-upload" aria-label="Закрыть">×</button></div><div class="upload-previews"><figure><figcaption>Оригинал</figcaption><div><canvas id="original-preview"></canvas></div></figure><figure><figcaption>После очистки</figcaption><div class="checker"><canvas id="clean-preview"></canvas></div></figure></div><label class="checkbox-label"><input type="checkbox" id="remove-bg" checked> Убрать светлый фон</label><div class="range-row"><div><label for="threshold">Сила очистки</label><output id="threshold-value" for="threshold">35%</output></div><input type="range" id="threshold" min="0" max="100" value="35"></div><p id="upload-feedback" class="upload-note">Проверь, что тонкие линии сохранились. Для прозрачного PNG очистку можно отключить.</p><button type="button" class="button primary" id="apply-upload">Примерить мой эскиз</button></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">Для интерактивной примерки включите JavaScript в браузере.</div></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
